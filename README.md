@@ -47,10 +47,6 @@ AI-Dress-Customizer/
 ├── script.js
 └── .gitignore
 ```
-
-
-
-
 ## ⚙️ Installation and Setup
 
 ### 1. Clone the repository
@@ -87,6 +83,12 @@ http://localhost:5000
 ### 5. Launch the frontend
 
 Open `index.html` in your browser or use the VS Code Live Server extension.
+
+
+
+
+
+
 
 ## 🔌 Backend API
 
