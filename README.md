@@ -4,13 +4,13 @@ An interactive web-based fashion customization application that allows users to 
 
 ## 🌸 Project Overview
 
-AI Fashion Studio is designed to make fashion exploration and dress customization more interactive. Users can browse a curated fashion catalog, search for styles using natural-language-inspired prompts, customize outfit attributes, and maintain a personal collection of saved designs.
+AI Fashion Studio makes fashion exploration and dress customization more interactive. Users can browse a curated fashion catalog, search for styles using natural-language-inspired prompts, customize outfit attributes, and maintain a personal collection of saved designs.
 
 The application combines a responsive frontend with a Node.js and Express backend.
 
 ## 🚀 Features
 
-- **Fashion Design Catalog:** Explore a collection of modern, traditional, party, wedding, and casual outfits.
+- **Fashion Design Catalog:** Explore modern, traditional, party, wedding, and casual outfits.
 - **Fashion Assistant:** Enter outfit descriptions to find matching designs from the existing catalog.
 - **Color Customization:** Choose from multiple dress colors.
 - **Design Customization:** Personalize neckline, sleeves, dress length, embroidery, and border styles.
@@ -47,7 +47,14 @@ AI-Dress-Customizer/
 ├── script.js
 └── .gitignore
 ```
+
 ## ⚙️ Installation and Setup
+
+### Prerequisites
+
+- Node.js and npm
+- A modern web browser
+- VS Code (recommended)
 
 ### 1. Clone the repository
 
@@ -84,12 +91,6 @@ http://localhost:5000
 
 Open `index.html` in your browser or use the VS Code Live Server extension.
 
-
-
-
-
-
-
 ## 🔌 Backend API
 
 The application includes a customization endpoint.
@@ -113,7 +114,7 @@ The application includes a customization endpoint.
 
 The backend validates the image input and returns the customization preferences along with a prepared AI-editing prompt.
 
-**Current implementation note:** The backend prepares the prompt but does not yet connect to an AI image-editing model. The Fashion Assistant currently uses keyword-based matching against the existing design catalog.
+**Current Implementation Note:** The backend prepares the prompt but does not yet connect to an AI image-editing model. The Fashion Assistant currently uses keyword-based matching against the existing design catalog.
 
 ## 🔮 Future Enhancements
 
@@ -139,3 +140,6 @@ GitHub: [@bhavanasapare](https://github.com/bhavanasapare)
 ---
 
 ⭐ If you find this project interesting, consider giving the repository a star!
+
+
+
