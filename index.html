@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Fashion Studio</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">
+        ✨ AI Fashion Studio
+    </div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#catalog">Catalog</a>
+        <a href="#customizer">Customize</a>
+        <a href="#saved">Saved</a>
+    </nav>
+
+</header>
+
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <p class="small-title">AI POWERED FASHION</p>
+
+        <h1>
+            Design your
+            <span>perfect look.</span>
+        </h1>
+
+        <p class="hero-text">
+            Explore modern, trendy and traditional fashion.
+            Choose a dress and customize your style with our
+            AI Fashion Assistant.
+        </p>
+
+       <button class="save-btn" onclick="saveDesign()">
+    💾 Save My Design
+</button>
+
+<button class="ai-btn" onclick="sendCustomizationToBackend()">
+    ✨ Generate Customized Dress
+</button>
+
+<button class="reset-btn" onclick="resetCustomizer()">
+    ↺ Reset
+</button>
+
+    </div>
+
+
+    <div class="hero-card">
+
+        <div class="hero-image">
+            <img
+                src="https://images.pexels.com/photos/13057794/pexels-photo-13057794.jpeg?auto=compress&cs=tinysrgb&w=900"
+                alt="Fashion gown"
+            >
+        </div>
+
+        <div class="hero-card-text">
+            <span>Featured Look</span>
+            <h3>Elegant Blue Gown</h3>
+            <p>Modern • Evening • Luxury</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- AI ASSISTANT -->
+
+<section class="ai-section">
+
+    <div class="section-heading">
+
+        <p class="small-title">YOUR PERSONAL STYLIST</p>
+
+        <h2>✨ AI Fashion Assistant</h2>
+
+        <p>
+            Describe the outfit you want and the assistant
+            will find matching designs.
+        </p>
+
+    </div>
+
+
+    <div class="ai-box">
+
+        <textarea
+            id="aiPrompt"
+            placeholder="Example: I want a black bodycon dress with long sleeves for a party..."
+        ></textarea>
+
+
+        <div class="quick-prompts">
+
+            <button onclick="usePrompt('red bodycon dress for party')">
+                🔥 Red Bodycon
+            </button>
+
+            <button onclick="usePrompt('traditional Indian lehenga for wedding')">
+                💍 Wedding Lehenga
+            </button>
+
+            <button onclick="usePrompt('elegant saree for traditional function')">
+                🌸 Saree
+            </button>
+
+            <button onclick="usePrompt('black evening gown')">
+                🖤 Evening Gown
+            </button>
+
+        </div>
+
+
+        <button class="ai-btn" onclick="runAI()">
+            ✨ Find My Designs
+        </button>
+
+        <div id="aiResult"></div>
+
+    </div>
+
+</section>
+
+
+<!-- CATALOG -->
+
+<section class="catalog-section" id="catalog">
+
+    <div class="section-heading">
+
+        <p class="small-title">FASHION COLLECTION</p>
+
+        <h2>Explore Designs</h2>
+
+        <p>
+            Click any design to open its customization panel.
+        </p>
+
+    </div>
+
+
+    <div class="category-buttons">
+
+        <button class="category-btn active" data-category="all">
+            All
+        </button>
+
+        <button class="category-btn" data-category="modern">
+            🔥 Modern
+        </button>
+
+        <button class="category-btn" data-category="traditional">
+            🇮🇳 Traditional
+        </button>
+
+        <button class="category-btn" data-category="party">
+            ✨ Party
+        </button>
+
+        <button class="category-btn" data-category="wedding">
+            💍 Wedding
+        </button>
+
+        <button class="category-btn" data-category="casual">
+            🌸 Casual
+        </button>
+
+    </div>
+
+
+    <div class="catalog-grid" id="catalogGrid"></div>
+
+</section>
+
+
+<!-- CUSTOMIZER -->
+
+<section class="customizer-section" id="customizer">
+
+    <div class="section-heading">
+
+        <p class="small-title">MAKE IT YOURS</p>
+
+        <h2>Customize Your Design</h2>
+
+        <p>
+            Select a design from the catalog first.
+        </p>
+
+    </div>
+
+
+    <div class="customizer">
+
+        <div class="selected-image-container">
+
+            <img
+                id="selectedImage"
+                src=""
+                alt="Selected fashion design"
+            >
+
+            <div id="imageMessage" class="image-message">
+                Choose a design from the catalog
+            </div>
+
+        </div>
+
+
+        <div class="customizer-panel">
+
+            <h2 id="selectedTitle">
+                No design selected
+            </h2>
+
+            <p id="selectedDescription">
+                Select a fashion design to begin.
+            </p>
+
+
+            <div class="custom-field">
+
+                <label>Color</label>
+
+                <div class="color-options">
+
+                    <button
+                        class="color-circle"
+                        style="background:#111111"
+                        data-color="Black"
+                        onclick="selectColor('Black')">
+                    </button>
+
+                    <button
+                        class="color-circle"
+                        style="background:#8b1e3f"
+                        data-color="Maroon"
+                        onclick="selectColor('Maroon')">
+                    </button>
+
+                    <button
+                        class="color-circle"
+                        style="background:#e83e8c"
+                        data-color="Pink"
+                        onclick="selectColor('Pink')">
+                    </button>
+
+                    <button
+                        class="color-circle"
+                        style="background:#3155a6"
+                        data-color="Blue"
+                        onclick="selectColor('Blue')">
+                    </button>
+
+                    <button
+                        class="color-circle"
+                        style="background:#d4af37"
+                        data-color="Gold"
+                        onclick="selectColor('Gold')">
+                    </button>
+
+                    <button
+                        class="color-circle"
+                        style="background:#f5f5f5"
+                        data-color="White"
+                        onclick="selectColor('White')">
+                    </button>
+
+                </div>
+
+                <p class="selection-text" id="colorValue">
+                    Color: Original
+                </p>
+
+            </div>
+
+
+            <div class="custom-field">
+
+                <label for="neckline">Neckline</label>
+
+                <select id="neckline">
+
+                    <option>Original</option>
+                    <option>Round</option>
+                    <option>V-Neck</option>
+                    <option>Square</option>
+                    <option>Boat</option>
+                    <option>Sweetheart</option>
+                    <option>Halter</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="custom-field">
+
+                <label for="sleeves">Sleeves</label>
+
+                <select id="sleeves">
+
+                    <option>Original</option>
+                    <option>Sleeveless</option>
+                    <option>Short Sleeves</option>
+                    <option>Long Sleeves</option>
+                    <option>Flared Sleeves</option>
+                    <option>Puff Sleeves</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="custom-field">
+
+                <label for="length">Length</label>
+
+                <select id="length">
+
+                    <option>Original</option>
+                    <option>Mini</option>
+                    <option>Midi</option>
+                    <option>Maxi</option>
+                    <option>Floor Length</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="custom-field">
+
+                <label for="embroidery">Embroidery / Detail</label>
+
+                <select id="embroidery">
+
+                    <option>Original</option>
+                    <option>None</option>
+                    <option>Floral</option>
+                    <option>Golden Work</option>
+                    <option>Sequins</option>
+                    <option>Mirror Work</option>
+                    <option>Traditional Pattern</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="custom-field">
+
+                <label for="border">Border</label>
+
+                <select id="border">
+
+                    <option>Original</option>
+                    <option>None</option>
+                    <option>Simple Border</option>
+                    <option>Golden Border</option>
+                    <option>Decorative Border</option>
+
+                </select>
+
+            </div>
+
+
+            <button class="save-btn" onclick="saveDesign()">
+                💾 Save My Design
+            </button>
+
+
+            <button class="reset-btn" onclick="resetCustomizer()">
+                ↺ Reset
+            </button>
+
+
+            <div id="customizationResult"></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SAVED -->
+
+<section class="saved-section" id="saved">
+
+    <div class="section-heading">
+
+        <p class="small-title">YOUR COLLECTION</p>
+
+        <h2>Saved Designs</h2>
+
+    </div>
+
+    <div id="savedDesigns"></div>
+
+</section>
+
+</main>
+
+
+<footer>
+
+    <p>
+        AI Fashion Studio • Built with HTML, CSS & JavaScript
+    </p>
+
+    <p>
+        Fashion images used for demonstration are from free-stock sources.
+    </p>
+
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
